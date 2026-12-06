@@ -117,7 +117,7 @@ main > section[id] { scroll-margin-top: 72px; }
   .bar { justify-content: center; padding-left: 12px; padding-right: 12px; }
   .bar .brand { display: none; }
   .bar nav { gap: 2px; justify-content: center; flex-wrap: nowrap; }
-  .bar nav a { padding: 7px 10px; font-size: 13px; }
+  .bar nav a { padding: 7px 8px; font-size: 13px; white-space: nowrap; }
 }
 
 /* Landing: everything above the fold */
@@ -523,6 +523,7 @@ dialog.case::backdrop { background: var(--scrim); }
     <a href="#work">Portfolio</a>
     <a href="#reviews">Reviews</a>
     <a href="#services">Services</a>
+    <a href="/med-spa/">Med Spas</a>
     <a href="#contact">Contact</a>
   </nav>
 </header>
@@ -1160,7 +1161,7 @@ dialog.case::backdrop { background: var(--scrim); }
 (function () {
   var bar = document.getElementById("bar");
   if (!bar) return;
-  var tabs = Array.prototype.slice.call(bar.querySelectorAll("nav a"));
+  var tabs = Array.prototype.slice.call(bar.querySelectorAll('nav a[href^="#"]'));
   var targets = tabs.map(function (a) { return document.querySelector(a.getAttribute("href")); });
   function update() {
     bar.classList.toggle("is-scrolled", window.scrollY > 8);
